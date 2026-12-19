@@ -23,6 +23,9 @@ namespace CapaPresentacion
         public FrmPuntoVenta()
         {
             InitializeComponent();
+            CrearBotonRespaldos();
+            CrearAvisoRespaldo();
+            FormClosing += FrmPuntoVenta_FormClosing;
         }
 
         #region Navegacion entre modulos
@@ -101,6 +104,28 @@ namespace CapaPresentacion
             AbrirFormulario(new FrmCargos());
         }
 
+        private void btnRespaldos_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario(new FrmRespaldos());
+        }
+
+        private void CrearBotonRespaldos()
+        {
+            Guna.UI2.WinForms.Guna2Button btn = new Guna.UI2.WinForms.Guna2Button
+            {
+                Name = "btnRespaldos",
+                Text = "Respaldos",
+                BorderRadius = 3,
+                Cursor = Cursors.Hand,
+                FillColor = Color.FromArgb(192, 0, 192),
+                Font = new Font("Segoe UI", 9F),
+                ForeColor = Color.White,
+                Size = btnCargos.Size,
+                Location = new Point(btnCargos.Left, btnCargos.Bottom + 11)
+            };
+            btn.Click += (s, e) => AbrirFormulario(new FrmRespaldos());
+            guna2Panel1.Controls.Add(btn);
+        }
         #endregion
 
         #region Busqueda de productos
@@ -112,6 +137,9 @@ namespace CapaPresentacion
             OcultarColumnasInternas();
 
             CargarCatalogo();
+
+            ActualizarAvisoRespaldo();
+            RespaldoAutomatico.AlAbrir(ActualizarAvisoRespaldo);
         }
 
         private void CrearCarrito()
@@ -476,5 +504,46 @@ namespace CapaPresentacion
         }
 
         #endregion
+
+        private Label lblAvisoRespaldo;
+
+        private void CrearAvisoRespaldo()
+        {
+            lblAvisoRespaldo = new Label
+            {
+                Name = "lblAvisoRespaldo",
+                Dock = DockStyle.Bottom,
+                Height = 34,
+                BackColor = Color.FromArgb(192, 57, 43),
+                ForeColor = Color.White,
+                Font = new Font("Segoe UI", 10F, FontStyle.Bold),
+                TextAlign = ContentAlignment.MiddleCenter,
+                Cursor = Cursors.Hand,
+                Visible = false
+            };
+            lblAvisoRespaldo.Click += (s, e) => AbrirFormulario(new FrmRespaldos());
+            Controls.Add(lblAvisoRespaldo);
+        }
+
+        public void ActualizarAvisoRespaldo()
+        {
+            if (IsDisposed) return;
+
+            if (InvokeRequired)
+            {
+                try { BeginInvoke(new Action(ActualizarAvisoRespaldo)); }
+                catch (InvalidOperationException) { }
+                return;
+            }
+
+            string mensaje = RespaldoAviso.ObtenerMensaje();
+            lblAvisoRespaldo.Text = mensaje ?? "";
+            lblAvisoRespaldo.Visible = mensaje != null;
+        }
+
+        private void FrmPuntoVenta_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            RespaldoAutomatico.AlCerrar();
+        }
     }
 }

@@ -327,13 +327,14 @@
     <Compile Include="FrmReporteCompras.Designer.cs">
       <DependentUpon>FrmReporteCompras.cs</DependentUpon>
     </Compile>
-    <Compile Include="FrmRespaldosDB.cs">
+    <Compile Include="FrmRespaldos.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="FrmRespaldosDB.Designer.cs">
-      <DependentUpon>FrmRespaldosDB.cs</DependentUpon>
-    </Compile>
     <Compile Include="ReportePdf.cs" />
+    <Compile Include="RespaldoAutomatico.cs" />
+    <Compile Include="RespaldoAviso.cs" />
+    <Compile Include="RespaldoConfig.cs" />
+    <Compile Include="RespaldoRestaurador.cs" />
     <Compile Include="Sesion.cs" />
     <Compile Include="FrmInventario.cs">
       <SubType>Form</SubType>
@@ -463,8 +464,8 @@
     <EmbeddedResource Include="FrmReporteVentas.resx">
       <DependentUpon>FrmReporteVentas.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmRespaldosDB.resx">
-      <DependentUpon>FrmRespaldosDB.cs</DependentUpon>
+    <EmbeddedResource Include="FrmRespaldos.resx">
+      <DependentUpon>FrmRespaldos.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmUsuarios.resx">
       <DependentUpon>FrmUsuarios.cs</DependentUpon>
